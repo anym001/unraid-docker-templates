@@ -50,7 +50,6 @@ Project: https://github.com/anym001/pocketlog</Overview>
   <Config Name="LOG_LEVEL" Target="LOG_LEVEL" Default="INFO" Mode="" Description="Log verbosity: DEBUG, INFO, WARNING or ERROR." Type="Variable" Display="advanced" Required="false" Mask="false">INFO</Config>
   <Config Name="LOG_FORMAT" Target="LOG_FORMAT" Default="text" Mode="" Description="Log output format: text or json." Type="Variable" Display="advanced" Required="false" Mask="false">text</Config>
   <Config Name="LOG_FILE" Target="LOG_FILE" Default="" Mode="" Description="Optional path to a log file inside /config/logs (e.g. /config/logs/pocketlog.log). Leave empty to log to stdout only." Type="Variable" Display="advanced" Required="false" Mask="false"></Config>
-  <Config Name="LOG_FILE_MAX_BYTES" Target="LOG_FILE_MAX_BYTES" Default="" Mode="" Description="Max size in bytes of the log file before rotation (only relevant if LOG_FILE is set). Leave empty for the application default." Type="Variable" Display="advanced" Required="false" Mask="false"></Config>
   <Config Name="LOG_FILE_BACKUPS" Target="LOG_FILE_BACKUPS" Default="" Mode="" Description="Number of rotated log file backups to keep (only relevant if LOG_FILE is set). Leave empty for the application default." Type="Variable" Display="advanced" Required="false" Mask="false"></Config>
   <TailscaleStateDir/>
 </Container>
