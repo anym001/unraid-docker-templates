@@ -13,7 +13,7 @@
 &#13;
 Designed for private self-hosting: your data lives exclusively on your own server. By default PocketLog uses an embedded SQLite database (no separate database needed) - just map the /config volume so your data survives container updates. An external MariaDB is optional. The app runs in your own container. All assets (fonts, icons, JS libraries) are served from your own origin - no CDN calls, no external connections, no tracking, no telemetry.&#13;
 &#13;
-Features: income &amp; expense transactions with categories and tags, reports &amp; charts, full-text search, CSV import/export, offline support, light/dark themes, multi-user with its own username/password login and brute-force protection.&#13;
+Features: income &amp; expense transactions with categories and tags, savings goals and debt tracking, budgets with spending limits, recurring transactions, bulk actions, reports &amp; charts, full-text search, CSV import/export, offline support, light/dark themes, multi-user with its own username/password login and brute-force protection, scoped API access via bearer tokens (read/import/write).&#13;
 &#13;
 STORAGE: By default the SQLite database lives at /config/db/pocketlog.db - map /config to your appdata share to persist it. Set PUID=99 / PGID=100 so the files are owned by nobody:users on Unraid.&#13;
 &#13;
@@ -47,5 +47,8 @@ Project: https://github.com/anym001/pocketlog</Overview>
   <Config Name="DB_PASSWORD" Target="DB_PASSWORD" Default="" Mode="" Description="MariaDB option only: database password. Required once any DB_* variable is set (MariaDB active)." Type="Variable" Display="advanced" Required="false" Mask="true"></Config>
   <Config Name="DEFAULT_LOCALE" Target="DEFAULT_LOCALE" Default="de-DE" Mode="" Description="Default locale for new accounts (BCP-47, e.g. de-DE, de-AT, de-CH, en-GB, en-US). Each user can override it." Type="Variable" Display="advanced" Required="false" Mask="false">de-DE</Config>
   <Config Name="DEFAULT_CURRENCY" Target="DEFAULT_CURRENCY" Default="EUR" Mode="" Description="Default currency for new accounts (ISO 4217, e.g. EUR, USD, GBP, CHF, JPY). Display-only, per-user overridable." Type="Variable" Display="advanced" Required="false" Mask="false">EUR</Config>
+  <Config Name="LOG_LEVEL" Target="LOG_LEVEL" Default="INFO" Mode="" Description="Log verbosity: DEBUG, INFO, WARNING or ERROR." Type="Variable" Display="advanced" Required="false" Mask="false">INFO</Config>
+  <Config Name="LOG_FORMAT" Target="LOG_FORMAT" Default="text" Mode="" Description="Log output format: text or json." Type="Variable" Display="advanced" Required="false" Mask="false">text</Config>
+  <Config Name="LOG_FILE" Target="LOG_FILE" Default="" Mode="" Description="Optional path to a log file inside /config/logs (e.g. /config/logs/pocketlog.log). Leave empty to log to stdout only." Type="Variable" Display="advanced" Required="false" Mask="false"></Config>
   <TailscaleStateDir/>
 </Container>
