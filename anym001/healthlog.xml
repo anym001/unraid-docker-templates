@@ -1,0 +1,52 @@
+<?xml version="1.0"?>
+<Container version="2">
+  <Name>healthlog</Name>
+  <Repository>ghcr.io/anym001/healthlog:latest</Repository>
+  <Registry>https://ghcr.io/anym001/healthlog</Registry>
+  <Network>bridge</Network>
+  <MyIP/>
+  <Shell>sh</Shell>
+  <Privileged>false</Privileged>
+  <Support>https://forums.unraid.net/topic/195410-support-anym001-application-dockers/</Support>
+  <Project>https://github.com/anym001/healthlog</Project>
+  <Overview>HealthLog is a self-hosted, privacy-first analysis engine for your Apple Health data. It ingests exports from the Health Auto Export iOS app over HTTP and computes correlations, anomalies, trends and seasonality entirely on your own hardware - no cloud, no telemetry, no external connections.&#13;
+&#13;
+HOW IT WORKS: Health Auto Export (or any client) POSTs JSON to the ingest endpoint on port 8000, authenticated with the INGEST_SECRET you set (sent as the X-Ingest-Token header). Samples are deduplicated and stored idempotently in a TimescaleDB/PostgreSQL database. A nightly job (ANALYSIS_CRON, default 03:30) runs the statistical pipeline with FDR-controlled correlations; results and optional LLM-generated narration reports are written under /config. Check the service with GET /api/health.&#13;
+&#13;
+DATABASE (required): HealthLog needs an external TimescaleDB/PostgreSQL 16 database (recommended image timescale/timescaledb:2.17.2-pg16). Create a database and user, then set DATABASE_URL to the psycopg v3 connection string, e.g. postgresql+psycopg://healthlog:PASSWORD@HOST:5432/healthlog.&#13;
+&#13;
+STORAGE: Map /config to persist the optional config.yaml, the import/ backfill directory, narration/ reports and logs. Set PUID=99 / PGID=100 so the files are owned by nobody:users on Unraid.&#13;
+&#13;
+OPTIONAL CONFIG FILE: Drop a config.yaml into /config to tune the analysis pipeline, your personal profile (birth year, sex, HR zones), workout load metrics, Ollama narration and push notifications. Changes are picked up automatically without a restart.&#13;
+&#13;
+OPTIONAL ENDPOINTS: Set API_DOCS_ENABLED=true for interactive API docs at /docs, and METRICS_ENABLED=true for a Prometheus /metrics endpoint (unauthenticated - trusted networks only). A Grafana dashboard is included in the project.&#13;
+&#13;
+Project: https://github.com/anym001/healthlog</Overview>
+  <Category/>
+  <WebUI/>
+  <TemplateURL/>
+  <Icon>https://raw.githubusercontent.com/anym001/healthlog/main/assets/icons/icon-512.png</Icon>
+  <ExtraParams>--restart=unless-stopped</ExtraParams>
+  <PostArgs/>
+  <CPUset/>
+  <DateInstalled>1783123200</DateInstalled>
+  <DonateText/>
+  <DonateLink/>
+  <Requires>An external TimescaleDB/PostgreSQL 16 database is required (recommended: timescale/timescaledb:2.17.2-pg16). Set DATABASE_URL to its connection string.</Requires>
+  <Config Name="App Config Dir" Target="/config" Default="/mnt/user/appdata/healthlog" Mode="rw" Description="Persistent app directory. Holds the optional config.yaml, the import/ backfill directory, narration/ reports and log files." Type="Path" Display="always" Required="true" Mask="false">/mnt/user/appdata/healthlog</Config>
+  <Config Name="WebUI" Target="8000" Default="8000" Mode="tcp" Description="HTTP ingest endpoint and health check (POST your Apple Health export here; GET /api/health for status)" Type="Port" Display="always" Required="true" Mask="false">8000</Config>
+  <Config Name="DATABASE_URL" Target="DATABASE_URL" Default="postgresql+psycopg://healthlog:PASSWORD@HOST:5432/healthlog" Mode="" Description="Required: psycopg v3 connection string to your external TimescaleDB/PostgreSQL 16 database. Replace PASSWORD and HOST with your database user's password and the database host/IP." Type="Variable" Display="always" Required="true" Mask="false">postgresql+psycopg://healthlog:PASSWORD@HOST:5432/healthlog</Config>
+  <Config Name="INGEST_SECRET" Target="INGEST_SECRET" Default="" Mode="" Description="Required: shared secret that Health Auto Export sends in the X-Ingest-Token header. Use any strong random string and configure the same value in the iOS app." Type="Variable" Display="always" Required="true" Mask="true"></Config>
+  <Config Name="PUID" Target="PUID" Default="99" Mode="" Description="Host user ID that owns the files under /config (Unraid: 99)" Type="Variable" Display="advanced" Required="false" Mask="false">99</Config>
+  <Config Name="PGID" Target="PGID" Default="100" Mode="" Description="Host group ID for the files under /config (Unraid: 100)" Type="Variable" Display="advanced" Required="false" Mask="false">100</Config>
+  <Config Name="TZ" Target="TZ" Default="Europe/Vienna" Mode="" Description="Container timezone. Also sets the daily grid used for analysis bucketing and the schedule for ANALYSIS_CRON." Type="Variable" Display="advanced" Required="false" Mask="false">Europe/Vienna</Config>
+  <Config Name="ANALYSIS_CRON" Target="ANALYSIS_CRON" Default="30 3 * * *" Mode="" Description="When the nightly analysis runs (5-field cron expression, evaluated in TZ). Default is 03:30." Type="Variable" Display="advanced" Required="false" Mask="false">30 3 * * *</Config>
+  <Config Name="MAX_PAYLOAD_BYTES" Target="MAX_PAYLOAD_BYTES" Default="33554432" Mode="" Description="Maximum accepted ingest payload size in bytes (default 33554432 = 32 MiB)." Type="Variable" Display="advanced" Required="false" Mask="false">33554432</Config>
+  <Config Name="LOG_LEVEL" Target="LOG_LEVEL" Default="INFO" Mode="" Description="Log verbosity: DEBUG, INFO, WARNING or ERROR." Type="Variable" Display="advanced" Required="false" Mask="false">INFO</Config>
+  <Config Name="LOG_FORMAT" Target="LOG_FORMAT" Default="text" Mode="" Description="Log output format: text or json." Type="Variable" Display="advanced" Required="false" Mask="false">text</Config>
+  <Config Name="METRICS_ENABLED" Target="METRICS_ENABLED" Default="false" Mode="" Description="Expose the Prometheus /metrics endpoint. Unauthenticated - enable only on trusted networks." Type="Variable" Display="advanced" Required="false" Mask="false">false</Config>
+  <Config Name="API_DOCS_ENABLED" Target="API_DOCS_ENABLED" Default="false" Mode="" Description="Serve the interactive API docs at /docs, /redoc and /openapi.json." Type="Variable" Display="advanced" Required="false" Mask="false">false</Config>
+  <Config Name="CONFIG_FILE" Target="CONFIG_FILE" Default="/config/config.yaml" Mode="" Description="Path to the optional structured configuration file inside the container." Type="Variable" Display="advanced" Required="false" Mask="false">/config/config.yaml</Config>
+  <Config Name="NOTIFY_TOKEN" Target="NOTIFY_TOKEN" Default="" Mode="" Description="Optional Gotify/PushBits application token for run-outcome push notifications (paired with notify settings in config.yaml)." Type="Variable" Display="advanced" Required="false" Mask="true"></Config>
+  <TailscaleStateDir/>
+</Container>
