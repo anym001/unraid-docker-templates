@@ -1,6 +1,6 @@
 # unraid-docker-templates
 
-Community Applications (CA) Templates für Unraid, gepflegt von [anym001](https://github.com/anym001).
+Community Applications (CA) Templates für [Unraid](https://unraid.net), gepflegt von [anym001](https://github.com/anym001).
 
 ## Enthaltene Templates
 
