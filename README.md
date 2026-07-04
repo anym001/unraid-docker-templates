@@ -10,7 +10,7 @@ Community Applications (CA) Templates für Unraid, gepflegt von [anym001](https:
 | [electrs](anym001/electrs.xml) | `ghcr.io/anym001/docker-electrs` | Electrum-Server (Rust), Companion zu bitcoind |
 | [healthlog](anym001/healthlog.xml) | `ghcr.io/anym001/healthlog` | Self-hosted Analyse-Engine für Apple-Health-Daten |
 | [pocketlog](anym001/pocketlog.xml) | `ghcr.io/anym001/pocketlog` | Self-hosted Haushaltsbuch (PWA) |
-| [pocketlog-importer](anym001/pocketlog-importer.xml) | `ghcr.io/anym001/pocketlog-importer` | Bank-CSV-Import-Companion für PocketLog |
+| [pocketlog-importer](anym001/pocketlog-importer.xml) | `ghcr.io/anym001/pocketlog-importer` | Import-Companion für PocketLog |
 
 ## Lizenz / Haftung
 
